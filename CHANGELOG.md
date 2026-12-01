@@ -11,6 +11,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Update parent from 12.0.0 to 12.0.1
 - Publish releases to Maven Central again
 - update jeap-spring-boot-roles-anywhere-starter from 3.73.0 to 3.74.0
+- update jeap-crypto from 11.35.0 to 11.36.0
+- update jeap-spring-boot-vault-starter from 25.35.0 to 25.37.0
 
 ## [19.37.0] - 2026-11-25
 
