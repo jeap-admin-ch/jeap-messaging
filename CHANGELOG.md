@@ -8,9 +8,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [19.38.0] - 2026-12-01
 
 ### Changed
-
 - Update parent from 12.0.0 to 12.0.1
 - Publish releases to Maven Central again
+- update jeap-spring-boot-roles-anywhere-starter from 3.73.0 to 3.74.0
 
 ## [19.37.0] - 2026-11-25
 
