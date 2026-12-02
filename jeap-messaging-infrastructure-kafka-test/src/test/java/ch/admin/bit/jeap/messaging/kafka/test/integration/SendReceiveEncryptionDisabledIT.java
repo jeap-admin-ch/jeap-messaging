@@ -23,6 +23,7 @@ class SendReceiveEncryptionDisabledIT extends SendReceiveEncryptedITBase {
         Mockito.verifyNoInteractions(keyReferenceCryptoService);
         Mockito.verify(messageProcessor, Mockito.timeout(TEST_TIMEOUT)).receive(messageCaptor.capture());
         assertThat(messageCaptor.getValue().getPayload().getText()).isEqualTo(MESSAGE_PAYLOAD_TEXT);
+        assertMessagingMetricEncryptedTag("0");
     }
 
 }

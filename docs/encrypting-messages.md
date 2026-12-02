@@ -48,6 +48,24 @@ jeap:
       messageTypeEncryptionDisabled: true
 ```
 
+## Check that messages are encrypted
+
+Every message whose value was encrypted carries the Kafka record header `jeap_encrypted_value` (value `0x01`).
+Messages without this header were sent in plaintext. Only message values are encrypted, never keys.
+
+The `jeap_messaging_total` counter has an `encrypted` tag (`1` = encrypted, `0` = plaintext) next to `signed`:
+
+- `type="producer"`: whether the published message will be encrypted, decided from the same producer contracts the
+  serializer uses. With `messageTypeEncryptionDisabled=true` all messages count as `encrypted="0"`.
+- `type="consumer"`: whether the received message carried the `jeap_encrypted_value` header. Messages decrypted
+  with the legacy NiFi-compatible mechanism carry no such header and count as `encrypted="0"`.
+
+To find message types that are published unencrypted:
+
+```promql
+sum by (application, message, topic) (increase(jeap_messaging_total{type="producer", encrypted="0"}[1d]))
+```
+
 ## Related
 
 - [jeap-messaging](../README.md)

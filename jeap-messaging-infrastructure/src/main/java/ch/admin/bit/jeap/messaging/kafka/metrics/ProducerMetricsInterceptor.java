@@ -2,6 +2,8 @@ package ch.admin.bit.jeap.messaging.kafka.metrics;
 
 import ch.admin.bit.jeap.messaging.avro.AvroMessage;
 import ch.admin.bit.jeap.messaging.avro.MessageVersionAccessor;
+import ch.admin.bit.jeap.messaging.kafka.crypto.JeapKafkaAvroSerdeCryptoConfig;
+import ch.admin.bit.jeap.messaging.kafka.serde.SerdeUtils;
 import org.apache.kafka.clients.CommonClientConfigs;
 import org.apache.kafka.clients.producer.ProducerInterceptor;
 import org.apache.kafka.clients.producer.ProducerRecord;
@@ -14,6 +16,11 @@ public class ProducerMetricsInterceptor implements ProducerInterceptor<Object, O
     public static final String METER_REGISTRY = "producerMetricsInterceptor.meterRegistry";
     public static final String APPLICATION_NAME = "producerMetricsInterceptor.applicationName";
     public static final String SIGNATURE_ENABLED = "producerMetricsInterceptor.signature.enabled";
+    /**
+     * Optional. Interceptors run before serialization, so the encryption header is not set yet when a record is
+     * counted. Whether it will be encrypted is therefore taken from the same configuration the serializer uses.
+     */
+    public static final String CRYPTO_CONFIG = "producerMetricsInterceptor.cryptoConfig";
 
     private KafkaMessagingMetrics kafkaMessagingMetrics;
 
@@ -22,11 +29,14 @@ public class ProducerMetricsInterceptor implements ProducerInterceptor<Object, O
 
     private Boolean signatureEnabled;
 
+    private JeapKafkaAvroSerdeCryptoConfig cryptoConfig;
+
     @Override
     public void configure(Map<String, ?> configs) {
         kafkaMessagingMetrics = (KafkaMessagingMetrics) configs.get(METER_REGISTRY);
         applicationName = (String) configs.get(APPLICATION_NAME);
         signatureEnabled = (Boolean) configs.get(SIGNATURE_ENABLED);
+        cryptoConfig = (JeapKafkaAvroSerdeCryptoConfig) configs.get(CRYPTO_CONFIG);
         boostrapServers = (String) configs.get(CommonClientConfigs.BOOTSTRAP_SERVERS_CONFIG);
     }
 
@@ -41,7 +51,8 @@ public class ProducerMetricsInterceptor implements ProducerInterceptor<Object, O
             type = record.value().getClass().getSimpleName();
             version = "na";
         }
-        kafkaMessagingMetrics.incrementSend(boostrapServers, applicationName, record.topic(), type, version, signatureEnabled);
+        boolean encrypted = SerdeUtils.isValueEncryptionRequired(cryptoConfig, record.value());
+        kafkaMessagingMetrics.incrementSend(boostrapServers, applicationName, record.topic(), type, version, signatureEnabled, encrypted);
         return record;
     }
 

@@ -9,12 +9,16 @@ import ch.admin.bit.jeap.messaging.kafka.test.integration.common.CryptoServiceTe
 import ch.admin.bit.jeap.messaging.kafka.test.integration.common.JmeCreateDeclarationCommandBuilder;
 import ch.admin.bit.jeap.messaging.kafka.test.integration.common.JmeCreateDeclarationCommandConsumer;
 import ch.admin.bit.jme.declaration.JmeCreateDeclarationCommand;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(
         classes = {JmeCreateDeclarationCommandConsumer.class, CryptoServiceTestConfig.class},
@@ -35,6 +39,9 @@ class SendReceiveEncryptedITBase extends KafkaIntegrationTestBase {
     @MockitoBean
     protected MessageListener<JmeCreateDeclarationCommand> messageProcessor;
 
+    @Autowired
+    protected MeterRegistry meterRegistry;
+
 
 
     protected void sendMessage() {
@@ -43,6 +50,17 @@ class SendReceiveEncryptedITBase extends KafkaIntegrationTestBase {
                 .text(MESSAGE_PAYLOAD_TEXT)
                 .build();
         sendSync(JmeCreateDeclarationCommandConsumer.TOPIC_NAME, message);
+    }
+
+    protected void assertMessagingMetricEncryptedTag(String expectedEncryptedTag) {
+        for (String type : new String[]{"producer", "consumer"}) {
+            Counter counter = meterRegistry.find("jeap_messaging")
+                    .tag("topic", JmeCreateDeclarationCommandConsumer.TOPIC_NAME)
+                    .tag("type", type)
+                    .counter();
+            assertThat(counter).as("jeap_messaging counter for " + type).isNotNull();
+            assertThat(counter.getId().getTag("encrypted")).as("encrypted tag for " + type).isEqualTo(expectedEncryptedTag);
+        }
     }
 
 }

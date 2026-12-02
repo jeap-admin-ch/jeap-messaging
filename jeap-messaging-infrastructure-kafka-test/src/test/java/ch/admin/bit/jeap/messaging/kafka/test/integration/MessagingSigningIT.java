@@ -121,8 +121,8 @@ public class MessagingSigningIT extends KafkaIntegrationTestBase {
         assertThat(metrics).contains(
                 "jeap_messaging_signature_certificate_days_remaining{application=\"jme-messaging-receiverpublisher-service\"");
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeDeclarationCreatedEvent\",signed=\"1\",topic=\"jme-messaging-declaration-created\",type=\"producer\",version=\"1.4.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeDeclarationCreatedEvent\",signed=\"1\",topic=\"jme-messaging-declaration-created\",type=\"producer\",version=\"1.4.0\"}");
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeDeclarationCreatedEvent\",signed=\"1\",topic=\"jme-messaging-declaration-created\",type=\"consumer\",version=\"1.4.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeDeclarationCreatedEvent\",signed=\"1\",topic=\"jme-messaging-declaration-created\",type=\"consumer\",version=\"1.4.0\"}");
     }
 }

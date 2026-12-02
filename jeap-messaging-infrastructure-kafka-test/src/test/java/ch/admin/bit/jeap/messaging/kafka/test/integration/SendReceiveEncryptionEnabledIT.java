@@ -33,6 +33,7 @@ class SendReceiveEncryptionEnabledIT extends SendReceiveEncryptedITBase {
         assertThat(plainMessage).isNotEqualTo(encryptedMessage);
         assertThat(encryptedMessage).isEqualTo(keyIdCryptoService.encrypt(plainMessage, testKeyId));
         assertThat(messageCaptor.getValue().getPayload().getText()).isEqualTo(MESSAGE_PAYLOAD_TEXT);
+        assertMessagingMetricEncryptedTag("1");
     }
 
 }

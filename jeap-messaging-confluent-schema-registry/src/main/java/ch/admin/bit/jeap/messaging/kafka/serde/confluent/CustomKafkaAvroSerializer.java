@@ -2,6 +2,7 @@ package ch.admin.bit.jeap.messaging.kafka.serde.confluent;
 
 import ch.admin.bit.jeap.crypto.api.KeyId;
 import ch.admin.bit.jeap.messaging.kafka.crypto.JeapKafkaAvroSerdeCryptoConfig;
+import ch.admin.bit.jeap.messaging.kafka.serde.SerdeUtils;
 import ch.admin.bit.jeap.messaging.kafka.signature.SignatureService;
 import io.confluent.kafka.schemaregistry.avro.AvroSchema;
 import io.confluent.kafka.schemaregistry.avro.AvroSchemaUtils;
@@ -69,15 +70,10 @@ public class CustomKafkaAvroSerializer extends KafkaAvroSerializer {
             if (signatureService != null) {
                 signatureService.injectSignature(headers, payload, isKey);
             }
-            if (!isKey && (cryptoConfig != null)) {
-                Optional<KeyId> keyIdOptional = cryptoConfig.getKeyIdForMessageTypeName(messageSchema.rawSchema().getName());
+            if (!isKey) {
+                Optional<KeyId> keyIdOptional = SerdeUtils.getValueEncryptionKeyId(cryptoConfig, messageSchema.rawSchema().getName());
                 if (keyIdOptional.isPresent()) {
-                    KeyId keyId = keyIdOptional.get();
-                    byte[] encryptedPayload = cryptoConfig.getKeyIdCryptoService(keyId).encrypt(payload, keyId);
-                    headers.add(
-                            JeapKafkaAvroSerdeCryptoConfig.ENCRYPTED_VALUE_HEADER_NAME,
-                            JeapKafkaAvroSerdeCryptoConfig.ENCRYPTED_VALUE_HEADER_TRUE);
-                    return encryptedPayload;
+                    return SerdeUtils.encryptValue(cryptoConfig, keyIdOptional.get(), headers, payload);
                 }
             }
             return payload;

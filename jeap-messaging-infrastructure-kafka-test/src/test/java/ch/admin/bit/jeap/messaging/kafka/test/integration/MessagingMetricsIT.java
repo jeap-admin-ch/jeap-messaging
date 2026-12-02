@@ -66,8 +66,8 @@ class MessagingMetricsIT extends KafkaIntegrationTestBase {
     private void assertMessagingMetricsCreated(String metrics) {
         String bootstrapServers = kafkaProperties.getBootstrapServers(KafkaProperties.DEFAULT_CLUSTER);
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-subscriber-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeDeclarationCreatedEvent\",signed=\"0\",topic=\"jme-messaging-declaration-created\",type=\"producer\",version=\"1.4.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-subscriber-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeDeclarationCreatedEvent\",signed=\"0\",topic=\"jme-messaging-declaration-created\",type=\"producer\",version=\"1.4.0\"}");
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-subscriber-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeDeclarationCreatedEvent\",signed=\"0\",topic=\"jme-messaging-declaration-created\",type=\"consumer\",version=\"1.4.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-subscriber-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeDeclarationCreatedEvent\",signed=\"0\",topic=\"jme-messaging-declaration-created\",type=\"consumer\",version=\"1.4.0\"}");
     }
 }

@@ -180,9 +180,9 @@ class KafkaSerdeSigningGlueIT extends KafkaGlueIntegrationTestBase {
         assertThat(metrics).contains(
                 "jeap_messaging_signature_certificate_days_remaining{application=\"jme-messaging-receiverpublisher-service\"");
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeSimpleTestEvent\",signed=\"1\",topic=\"some-other-topic\",type=\"producer\",version=\"3.0.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeSimpleTestEvent\",signed=\"1\",topic=\"some-other-topic\",type=\"producer\",version=\"3.0.0\"}");
         assertThat(metrics).contains(
-                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",message=\"JmeSimpleTestEvent\",signed=\"1\",topic=\"some-other-topic\",type=\"consumer\",version=\"3.0.0\"}");
+                "jeap_messaging_total{application=\"jme-messaging-receiverpublisher-service\",bootstrapservers=\"" + bootstrapServers + "\",encrypted=\"0\",message=\"JmeSimpleTestEvent\",signed=\"1\",topic=\"some-other-topic\",type=\"consumer\",version=\"3.0.0\"}");
     }
 
     @TestConfiguration

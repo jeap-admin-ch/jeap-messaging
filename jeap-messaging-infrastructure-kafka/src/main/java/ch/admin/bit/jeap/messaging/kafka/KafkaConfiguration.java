@@ -5,6 +5,7 @@ import ch.admin.bit.jeap.messaging.kafka.bean.JeapKafkaBeanRegistrar;
 import ch.admin.bit.jeap.messaging.kafka.contract.ConsumerContractInterceptor;
 import ch.admin.bit.jeap.messaging.kafka.contract.ContractsValidator;
 import ch.admin.bit.jeap.messaging.kafka.contract.ProducerContractInterceptor;
+import ch.admin.bit.jeap.messaging.kafka.crypto.JeapKafkaAvroSerdeCryptoConfig;
 import ch.admin.bit.jeap.messaging.kafka.errorhandling.ClusterNameHeaderInterceptor;
 import ch.admin.bit.jeap.messaging.kafka.errorhandling.CreateSerializedMessageHolder;
 import ch.admin.bit.jeap.messaging.kafka.interceptor.CallbackInterceptor;
@@ -172,6 +173,10 @@ public class KafkaConfiguration {
             props.put(ProducerMetricsInterceptor.METER_REGISTRY, kafkaMessagingMetrics);
             props.put(ProducerMetricsInterceptor.APPLICATION_NAME, applicationName);
             props.put(ProducerMetricsInterceptor.SIGNATURE_ENABLED, signaturePublisherProperties.isSigningEnabled());
+            JeapKafkaAvroSerdeCryptoConfig cryptoConfig = beanFactory.getBeanProvider(JeapKafkaAvroSerdeCryptoConfig.class).getIfAvailable();
+            if (cryptoConfig != null) {
+                props.put(ProducerMetricsInterceptor.CRYPTO_CONFIG, cryptoConfig);
+            }
             interceptors.add(ProducerMetricsInterceptor.class);
         }
 

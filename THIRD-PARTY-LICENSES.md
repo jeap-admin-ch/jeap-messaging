@@ -37,7 +37,6 @@ Apache License Version 2.0
  * jme-simple-test-event - [ch.admin.bit.jeap.messaging.test.messagetype.jme:jme-simple-test-event](https://github.com/jeap-admin-ch/jeap-test-message-type-registry/tree/main)
  * jme-simple-test-v2-event - [ch.admin.bit.jeap.messaging.test.messagetype.jme:jme-simple-test-v2-event](https://github.com/jeap-admin-ch/jeap-test-message-type-registry/tree/main)
  * com.dynatrace.hash4j:hash4j - [com.dynatrace.hash4j:hash4j](https://github.com/dynatrace-oss/hash4j)
- * Internet Time Utility - [com.ethlo.time:itu](https://github.com/ethlo/itu)
  * Jackson-annotations - [com.fasterxml.jackson.core:jackson-annotations](https://github.com/FasterXML/jackson)
  * Jackson-core - [com.fasterxml.jackson.core:jackson-core](https://github.com/FasterXML/jackson-core)
  * jackson-databind - [com.fasterxml.jackson.core:jackson-databind](https://github.com/FasterXML/jackson)
@@ -46,9 +45,6 @@ Apache License Version 2.0
  * Jackson datatype: jdk8 - [com.fasterxml.jackson.datatype:jackson-datatype-jdk8](https://github.com/FasterXML/jackson-modules-java8/jackson-datatype-jdk8)
  * Woodstox - [com.fasterxml.woodstox:woodstox-core](https://github.com/FasterXML/woodstox)
  * Caffeine cache - [com.github.ben-manes.caffeine:caffeine](https://github.com/ben-manes/caffeine)
- * docker-java-api - [com.github.docker-java:docker-java-api](https://github.com/docker-java/docker-java)
- * docker-java-transport - [com.github.docker-java:docker-java-transport](https://github.com/docker-java/docker-java)
- * docker-java-transport-zerodep - [com.github.docker-java:docker-java-transport-zerodep](https://github.com/docker-java/docker-java)
  * proto-google-common-protos - [com.google.api.grpc:proto-google-common-protos](https://github.com/googleapis/java-iam/proto-google-common-protos)
  * FindBugs-jsr305 - [com.google.code.findbugs:jsr305](http://findbugs.sourceforge.net/)
  * Gson - [com.google.code.gson:gson](https://github.com/google/gson)
@@ -63,13 +59,11 @@ Apache License Version 2.0
  * Jimfs - [com.google.jimfs:jimfs](https://github.com/google/jimfs/jimfs)
  * JavaEWAH - [com.googlecode.javaewah:JavaEWAH](https://github.com/lemire/javaewah)
  * json-path - [com.jayway.jsonpath:json-path](https://github.com/jayway/JsonPath)
- * JsonSchemaValidator - [com.networknt:json-schema-validator](https://github.com/networknt/json-schema-validator)
  * okhttp - [com.squareup.okhttp3:okhttp-jvm](https://lysine.dev/okhttp/)
  * okio - [com.squareup.okio:okio-jvm](https://github.com/lysine-dev/okio/)
  * scala-logging - [com.typesafe.scala-logging:scala-logging_2.13](https://github.com/lightbend/scala-logging)
  * JSON library from Android SDK - [com.vaadin.external.google:android-json](http://developer.android.com/sdk)
  * Metrics Core Library - [com.yammer.metrics:metrics-core](http://metrics.codahale.com/metrics-core/)
- * HikariCP - [com.zaxxer:HikariCP](https://github.com/brettwooldridge/HikariCP)
  * Apache Commons BeanUtils - [commons-beanutils:commons-beanutils](https://commons.apache.org/proper/commons-beanutils)
  * Apache Commons Codec - [commons-codec:commons-codec](https://commons.apache.org/proper/commons-codec/)
  * Apache Commons Collections - [commons-collections:commons-collections](http://commons.apache.org/collections/)
@@ -116,16 +110,10 @@ Apache License Version 2.0
  * Prometheus Metrics Exposition Text Formats - [io.prometheus:prometheus-metrics-exposition-textformats](http://github.com/prometheus/client_java/client_java/prometheus-metrics-exposition-textformats)
  * Prometheus Metrics Model - [io.prometheus:prometheus-metrics-model](http://github.com/prometheus/client_java/client_java/prometheus-metrics-model)
  * Prometheus Metrics Tracer Common - [io.prometheus:prometheus-metrics-tracer-common](http://github.com/prometheus/client_java/client_java/prometheus-metrics-tracer/prometheus-metrics-tracer-common)
- * Jakarta Dependency Injection - [jakarta.inject:jakarta.inject-api](https://github.com/eclipse-ee4j/injection-api)
  * javax.inject - [javax.inject:javax.inject](http://code.google.com/p/atinject/)
  * Bean Validation API - [javax.validation:validation-api](http://beanvalidation.org)
  * Byte Buddy (without dependencies) - [net.bytebuddy:byte-buddy](https://bytebuddy.net/byte-buddy)
  * Byte Buddy agent - [net.bytebuddy:byte-buddy-agent](https://bytebuddy.net/byte-buddy-agent)
- * Java Native Access - [net.java.dev.jna:jna](https://github.com/java-native-access/jna)
- * net.javacrumbs.shedlock:shedlock-core - [net.javacrumbs.shedlock:shedlock-core](https://github.com/lukas-krecan/ShedLock/shedlock-core)
- * net.javacrumbs.shedlock:shedlock-provider-jdbc-template - [net.javacrumbs.shedlock:shedlock-provider-jdbc-template](https://github.com/lukas-krecan/ShedLock/providers/jdbc/shedlock-provider-jdbc-template)
- * net.javacrumbs.shedlock:shedlock-spring - [net.javacrumbs.shedlock:shedlock-spring](https://github.com/lukas-krecan/ShedLock/spring/shedlock-spring)
- * net.javacrumbs.shedlock:shedlock-sql-support - [net.javacrumbs.shedlock:shedlock-sql-support](https://github.com/lukas-krecan/ShedLock/providers/sql/shedlock-sql-support)
  * Logstash Logback Encoder - [net.logstash.logback:logstash-logback-encoder](https://github.com/logfellow/logstash-logback-encoder)
  * ASM based accessors helper used by json-smart - [net.minidev:accessors-smart](https://urielch.github.io/)
  * JSON Small and Fast Parser - [net.minidev:json-smart](https://urielch.github.io/)
@@ -207,14 +195,8 @@ Apache License Version 2.0
  * Plexus Testing - [org.codehaus.plexus:plexus-testing](https://codehaus-plexus.github.io/plexus-testing/)
  * Plexus Common Utilities - [org.codehaus.plexus:plexus-utils](https://codehaus-plexus.github.io/plexus-utils/)
  * Plexus XML Utilities - [org.codehaus.plexus:plexus-xml](https://codehaus-plexus.github.io/plexus-xml/)
- * flyway-core - [org.flywaydb:flyway-core](https://flywaydb.org/flyway-core)
- * flyway-database-postgresql - [org.flywaydb:flyway-database-postgresql](https://flywaydb.org/flyway-database-postgresql)
- * Hibernate Models - [org.hibernate.models:hibernate-models](https://github.com/hibernate/hibernate-models)
- * Hibernate ORM - hibernate-core - [org.hibernate.orm:hibernate-core](https://hibernate.org/orm)
  * Javassist - [org.javassist:javassist](http://www.javassist.org/)
- * JBoss Logging 3 - [org.jboss.logging:jboss-logging](https://www.jboss.org)
  * IntelliJ IDEA Annotations - [org.jetbrains:annotations](http://www.jetbrains.org)
- * JetBrains Java Annotations - [org.jetbrains:annotations](https://github.com/JetBrains/java-annotations)
  * Kotlin Reflect - [org.jetbrains.kotlin:kotlin-reflect](https://kotlinlang.org/)
  * Kotlin Stdlib - [org.jetbrains.kotlin:kotlin-stdlib](https://kotlinlang.org/)
  * Kotlin Stdlib Jdk7 - [org.jetbrains.kotlin:kotlin-stdlib-jdk7](https://kotlinlang.org/)
@@ -227,16 +209,12 @@ Apache License Version 2.0
  * Scala Reflect - [org.scala-lang:scala-reflect](https://www.scala-lang.org/)
  * JSONassert - [org.skyscreamer:jsonassert](https://github.com/skyscreamer/JSONassert)
  * JCL 1.2 implemented over SLF4J - [org.slf4j:jcl-over-slf4j](http://www.slf4j.org)
- * SnakeYAML Engine - [org.snakeyaml:snakeyaml-engine](https://bitbucket.org/snakeyaml/snakeyaml-engine)
  * Spring AOP - [org.springframework:spring-aop](https://github.com/spring-projects/spring-framework)
- * Spring Aspects - [org.springframework:spring-aspects](https://github.com/spring-projects/spring-framework)
  * Spring Beans - [org.springframework:spring-beans](https://github.com/spring-projects/spring-framework)
  * Spring Context - [org.springframework:spring-context](https://github.com/spring-projects/spring-framework)
  * Spring Core - [org.springframework:spring-core](https://github.com/spring-projects/spring-framework)
  * Spring Expression Language (SpEL) - [org.springframework:spring-expression](https://github.com/spring-projects/spring-framework)
- * Spring JDBC - [org.springframework:spring-jdbc](https://github.com/spring-projects/spring-framework)
  * Spring Messaging - [org.springframework:spring-messaging](https://github.com/spring-projects/spring-framework)
- * Spring Object/Relational Mapping - [org.springframework:spring-orm](https://github.com/spring-projects/spring-framework)
  * Spring TestContext Framework - [org.springframework:spring-test](https://github.com/spring-projects/spring-framework)
  * Spring Transaction - [org.springframework:spring-tx](https://github.com/spring-projects/spring-framework)
  * Spring Web - [org.springframework:spring-web](https://github.com/spring-projects/spring-framework)
@@ -246,18 +224,9 @@ Apache License Version 2.0
  * spring-boot-actuator-autoconfigure - [org.springframework.boot:spring-boot-actuator-autoconfigure](https://spring.io/projects/spring-boot)
  * spring-boot-autoconfigure - [org.springframework.boot:spring-boot-autoconfigure](https://spring.io/projects/spring-boot)
  * spring-boot-configuration-processor - [org.springframework.boot:spring-boot-configuration-processor](https://spring.io/projects/spring-boot)
- * spring-boot-data-commons - [org.springframework.boot:spring-boot-data-commons](https://spring.io/projects/spring-boot)
- * spring-boot-data-jpa - [org.springframework.boot:spring-boot-data-jpa](https://spring.io/projects/spring-boot)
- * spring-boot-data-jpa-test - [org.springframework.boot:spring-boot-data-jpa-test](https://spring.io/projects/spring-boot)
- * spring-boot-flyway - [org.springframework.boot:spring-boot-flyway](https://spring.io/projects/spring-boot)
  * spring-boot-health - [org.springframework.boot:spring-boot-health](https://spring.io/projects/spring-boot)
- * spring-boot-hibernate - [org.springframework.boot:spring-boot-hibernate](https://spring.io/projects/spring-boot)
  * spring-boot-http-converter - [org.springframework.boot:spring-boot-http-converter](https://spring.io/projects/spring-boot)
  * spring-boot-jackson - [org.springframework.boot:spring-boot-jackson](https://spring.io/projects/spring-boot)
- * spring-boot-jdbc - [org.springframework.boot:spring-boot-jdbc](https://spring.io/projects/spring-boot)
- * spring-boot-jdbc-test - [org.springframework.boot:spring-boot-jdbc-test](https://spring.io/projects/spring-boot)
- * spring-boot-jpa - [org.springframework.boot:spring-boot-jpa](https://spring.io/projects/spring-boot)
- * spring-boot-jpa-test - [org.springframework.boot:spring-boot-jpa-test](https://spring.io/projects/spring-boot)
  * spring-boot-kafka - [org.springframework.boot:spring-boot-kafka](https://spring.io/projects/spring-boot)
  * spring-boot-micrometer-metrics - [org.springframework.boot:spring-boot-micrometer-metrics](https://spring.io/projects/spring-boot)
  * spring-boot-micrometer-metrics-test - [org.springframework.boot:spring-boot-micrometer-metrics-test](https://spring.io/projects/spring-boot)
@@ -268,16 +237,9 @@ Apache License Version 2.0
  * spring-boot-opentelemetry - [org.springframework.boot:spring-boot-opentelemetry](https://spring.io/projects/spring-boot)
  * spring-boot-persistence - [org.springframework.boot:spring-boot-persistence](https://spring.io/projects/spring-boot)
  * spring-boot-servlet - [org.springframework.boot:spring-boot-servlet](https://spring.io/projects/spring-boot)
- * spring-boot-sql - [org.springframework.boot:spring-boot-sql](https://spring.io/projects/spring-boot)
  * spring-boot-starter - [org.springframework.boot:spring-boot-starter](https://spring.io/projects/spring-boot)
  * spring-boot-starter-actuator - [org.springframework.boot:spring-boot-starter-actuator](https://spring.io/projects/spring-boot)
- * spring-boot-starter-aspectj - [org.springframework.boot:spring-boot-starter-aspectj](https://spring.io/projects/spring-boot)
- * spring-boot-starter-data-jpa - [org.springframework.boot:spring-boot-starter-data-jpa](https://spring.io/projects/spring-boot)
- * spring-boot-starter-data-jpa-test - [org.springframework.boot:spring-boot-starter-data-jpa-test](https://spring.io/projects/spring-boot)
- * spring-boot-starter-flyway - [org.springframework.boot:spring-boot-starter-flyway](https://spring.io/projects/spring-boot)
  * spring-boot-starter-jackson - [org.springframework.boot:spring-boot-starter-jackson](https://spring.io/projects/spring-boot)
- * spring-boot-starter-jdbc - [org.springframework.boot:spring-boot-starter-jdbc](https://spring.io/projects/spring-boot)
- * spring-boot-starter-jdbc-test - [org.springframework.boot:spring-boot-starter-jdbc-test](https://spring.io/projects/spring-boot)
  * spring-boot-starter-kafka - [org.springframework.boot:spring-boot-starter-kafka](https://spring.io/projects/spring-boot)
  * spring-boot-starter-logging - [org.springframework.boot:spring-boot-starter-logging](https://spring.io/projects/spring-boot)
  * spring-boot-starter-micrometer-metrics - [org.springframework.boot:spring-boot-starter-micrometer-metrics](https://spring.io/projects/spring-boot)
@@ -290,14 +252,11 @@ Apache License Version 2.0
  * spring-boot-starter-webmvc - [org.springframework.boot:spring-boot-starter-webmvc](https://spring.io/projects/spring-boot)
  * spring-boot-test - [org.springframework.boot:spring-boot-test](https://spring.io/projects/spring-boot)
  * spring-boot-test-autoconfigure - [org.springframework.boot:spring-boot-test-autoconfigure](https://spring.io/projects/spring-boot)
- * spring-boot-testcontainers - [org.springframework.boot:spring-boot-testcontainers](https://spring.io/projects/spring-boot)
  * spring-boot-tomcat - [org.springframework.boot:spring-boot-tomcat](https://spring.io/projects/spring-boot)
  * spring-boot-transaction - [org.springframework.boot:spring-boot-transaction](https://spring.io/projects/spring-boot)
  * spring-boot-web-server - [org.springframework.boot:spring-boot-web-server](https://spring.io/projects/spring-boot)
  * spring-boot-webmvc - [org.springframework.boot:spring-boot-webmvc](https://spring.io/projects/spring-boot)
  * Spring Cloud Context - [org.springframework.cloud:spring-cloud-context](https://projects.spring.io/spring-cloud/spring-cloud-context/)
- * Spring Data Core - [org.springframework.data:spring-data-commons](https://spring.io/projects/spring-data)
- * Spring Data JPA - [org.springframework.data:spring-data-jpa](https://projects.spring.io/spring-data-jpa)
  * Spring Kafka Support - [org.springframework.kafka:spring-kafka](https://github.com/spring-projects/spring-kafka)
  * Spring Kafka Test Support - [org.springframework.kafka:spring-kafka-test](https://github.com/spring-projects/spring-kafka)
  * spring-security-crypto - [org.springframework.security:spring-security-crypto](https://spring.io/projects/spring-security)
@@ -347,20 +306,17 @@ Apache License Version 2.0
  * Amazon MSK Library for AWS Identity and Access Management - [software.amazon.msk:aws-msk-iam-auth](https://docs.aws.amazon.com/msk/latest/developerguide/iam-access-control.html)
  * Jackson-core - [tools.jackson.core:jackson-core](https://github.com/FasterXML/jackson-core)
  * jackson-databind - [tools.jackson.core:jackson-databind](https://github.com/FasterXML/jackson)
- * Jackson-dataformat-YAML - [tools.jackson.dataformat:jackson-dataformat-yaml](https://github.com/FasterXML/jackson-dataformats-text)
 
 BSD 2-Clause License
 -------------------------------
 
  * zstd-jni - [com.github.luben:zstd-jni](https://github.com/luben/zstd-jni)
  * HdrHistogram - [org.hdrhistogram:HdrHistogram](http://hdrhistogram.github.io/HdrHistogram/)
- * PostgreSQL JDBC Driver - [org.postgresql:postgresql](https://jdbc.postgresql.org)
 
 BSD License 3
 -------------------------------
 
  * Protocol Buffers [Core] - [com.google.protobuf:protobuf-java](https://developers.google.com/protocol-buffers/protobuf-java/)
- * ANTLR 4 Runtime - [org.antlr:antlr4-runtime](https://www.antlr.org/antlr4-runtime/)
  * JGit - Core - [org.eclipse.jgit:org.eclipse.jgit](https://www.eclipse.org/jgit//org.eclipse.jgit)
  * Hamcrest - [org.hamcrest:hamcrest](http://hamcrest.org/JavaHamcrest/)
  * Hamcrest Core - [org.hamcrest:hamcrest-core](http://hamcrest.org/JavaHamcrest/)
@@ -383,22 +339,13 @@ EPL-2.0
 Eclipse Distribution License - v 1.0
 -------------------------------
 
- * istack common utility code runtime - [com.sun.istack:istack-commons-runtime](https://projects.eclipse.org/projects/ee4j/istack-commons/istack-commons-runtime)
  * Jakarta Activation API - [jakarta.activation:jakarta.activation-api](https://github.com/jakartaee/jaf-api)
- * Jakarta Persistence API - [jakarta.persistence:jakarta.persistence-api](https://github.com/jakartaee/persistence)
  * Jakarta XML Binding API - [jakarta.xml.bind:jakarta.xml.bind-api](https://github.com/jakartaee/jaxb-api/jakarta.xml.bind-api)
- * Angus Activation Registries - [org.eclipse.angus:angus-activation](https://github.com/eclipse-ee4j/angus-activation/angus-activation)
- * JAXB Core - [org.glassfish.jaxb:jaxb-core](https://eclipse-ee4j.github.io/jaxb-ri/)
- * JAXB Runtime - [org.glassfish.jaxb:jaxb-runtime](https://eclipse-ee4j.github.io/jaxb-ri/)
- * TXW2 Runtime - [org.glassfish.jaxb:txw2](https://eclipse-ee4j.github.io/jaxb-ri/)
 
 Eclipse Public License v2.0
 -------------------------------
 
  * Jakarta Annotations API - [jakarta.annotation:jakarta.annotation-api](https://projects.eclipse.org/projects/ee4j.ca)
- * Jakarta Persistence API - [jakarta.persistence:jakarta.persistence-api](https://github.com/jakartaee/persistence)
- * jakarta.transaction API - [jakarta.transaction:jakarta.transaction-api](https://projects.eclipse.org/projects/ee4j.jta)
- * AspectJ Weaver - [org.aspectj:aspectjweaver](https://www.eclipse.org/aspectj/)
  * junit-pioneer - [org.junit-pioneer:junit-pioneer](https://junit-pioneer.org/)
  * JUnit Jupiter (Aggregator) - [org.junit.jupiter:junit-jupiter](https://junit.org/)
  * JUnit Jupiter API - [org.junit.jupiter:junit-jupiter-api](https://junit.org/)
@@ -407,11 +354,6 @@ Eclipse Public License v2.0
  * JUnit Platform Commons - [org.junit.platform:junit-platform-commons](https://junit.org/)
  * JUnit Platform Engine API - [org.junit.platform:junit-platform-engine](https://junit.org/)
  * JUnit Platform Launcher - [org.junit.platform:junit-platform-launcher](https://junit.org/)
-
-Eclipse Public License, Version 1.0
--------------------------------
-
- * H2 Database Engine - [com.h2database:h2](https://h2database.com)
 
 Eclipse Public License, Version 2.0
 -------------------------------
@@ -423,7 +365,6 @@ GNU General Public License, version 2 (GPL2), with the classpath exception
 -------------------------------
 
  * Jakarta Annotations API - [jakarta.annotation:jakarta.annotation-api](https://projects.eclipse.org/projects/ee4j.ca)
- * jakarta.transaction API - [jakarta.transaction:jakarta.transaction-api](https://projects.eclipse.org/projects/ee4j.jta)
  * JMH Core - [org.openjdk.jmh:jmh-core](http://openjdk.java.net/projects/code-tools/jmh/jmh-core/)
  * JMH Generators: Annotation Processors - [org.openjdk.jmh:jmh-generator-annprocess](http://openjdk.java.net/projects/code-tools/jmh/jmh-generator-annprocess/)
 
@@ -443,11 +384,6 @@ LGPL-2.1-only
  * Logback Classic Module - [ch.qos.logback:logback-classic](http://logback.qos.ch/logback-classic)
  * Logback Core Module - [ch.qos.logback:logback-core](http://logback.qos.ch/logback-core)
 
-LGPL-2.1-or-later
--------------------------------
-
- * Java Native Access - [net.java.dev.jna:jna](https://github.com/java-native-access/jna)
-
 MIT License
 -------------------------------
 
@@ -457,21 +393,14 @@ MIT License
  * Logstash Logback Encoder - [net.logstash.logback:logstash-logback-encoder](https://github.com/logfellow/logstash-logback-encoder)
  * JOpt Simple - [net.sf.jopt-simple:jopt-simple](http://jopt-simple.github.io/jopt-simple)
  * argparse4j - [net.sourceforge.argparse4j:argparse4j](http://argparse4j.github.io)
- * Checker Qual - [org.checkerframework:checker-qual](https://checkerframework.org/)
  * mockito-core - [org.mockito:mockito-core](https://github.com/mockito/mockito)
  * mockito-junit-jupiter - [org.mockito:mockito-junit-jupiter](https://github.com/mockito/mockito)
  * PCollections - [org.pcollections:pcollections](https://github.com/hrldcpr/pcollections)
  * Project Lombok - [org.projectlombok:lombok](https://projectlombok.org)
  * reactive-streams - [org.reactivestreams:reactive-streams](http://www.reactive-streams.org/)
- * Duct Tape - [org.rnorth.duct-tape:duct-tape](https://github.com/rnorth/duct-tape)
  * JUL to SLF4J bridge - [org.slf4j:jul-to-slf4j](http://www.slf4j.org)
  * SLF4J API Module - [org.slf4j:slf4j-api](http://www.slf4j.org)
  * SLF4J Simple Provider - [org.slf4j:slf4j-simple](http://www.slf4j.org)
- * Testcontainers Core - [org.testcontainers:testcontainers](https://java.testcontainers.org)
- * Testcontainers :: Database-Commons - [org.testcontainers:testcontainers-database-commons](https://java.testcontainers.org)
- * Testcontainers :: JDBC - [org.testcontainers:testcontainers-jdbc](https://java.testcontainers.org)
- * Testcontainers :: JUnit Jupiter Extension - [org.testcontainers:testcontainers-junit-jupiter](https://java.testcontainers.org)
- * Testcontainers :: JDBC :: PostgreSQL - [org.testcontainers:testcontainers-postgresql](https://java.testcontainers.org)
  * System Stubs Core - [uk.org.webcompere:system-stubs-core](https://github.com/webcompere/system-stubs/system-stubs-core/)
  * System Stubs Jupiter - [uk.org.webcompere:system-stubs-jupiter](https://github.com/webcompere/system-stubs/system-stubs-jupiter/)
 
@@ -479,11 +408,6 @@ MPL 1.1
 -------------------------------
 
  * Javassist - [org.javassist:javassist](http://www.javassist.org/)
-
-Mozilla Public License, Version 2.0
--------------------------------
-
- * H2 Database Engine - [com.h2database:h2](https://h2database.com)
 
 Public Domain
 -------------------------------

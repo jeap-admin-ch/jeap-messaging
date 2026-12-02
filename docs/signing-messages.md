@@ -72,7 +72,8 @@ Properties under `jeap.messaging.authentication.subscriber.`:
 | `jeap_messaging_signature_required_state`             | Gauge   | `1` if the subscriber set `require-signature`, else `0` |
 | `jeap_messaging_signature_validation_outcome`         | Counter | Status `OK`/`NOK`, per app and message type             |
 
-In addition, `jeap_messaging_total` gained a `signed` (`0`/`1`) dimension.
+In addition, `jeap_messaging_total` gained a `signed` (`0`/`1`) dimension. Its `encrypted` dimension is described
+in [Encrypting messages](encrypting-messages.md#check-that-messages-are-encrypted).
 
 ## Failure cases
 

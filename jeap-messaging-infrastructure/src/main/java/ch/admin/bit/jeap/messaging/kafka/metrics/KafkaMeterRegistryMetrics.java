@@ -17,21 +17,22 @@ public class KafkaMeterRegistryMetrics implements KafkaMessagingMetrics {
     private static final String TAG_TOPIC = "topic";
     private static final String TAG_VERSION = "version";
     private static final String TAG_SIGNED = "signed";
+    private static final String TAG_ENCRYPTED = "encrypted";
     private static final String NOT_AVAILABLE = "na";
     private static final String PRODUCER = "producer";
     private static final String CONSUMER = "consumer";
 
     @Override
-    public void incrementSend(String boostrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, Boolean signatureEnabled) {
-        meterRegistry.counter(METRIC_NAME, getTags(boostrapServers, applicationName, topic, messageType, messageTypeVersion, signatureEnabled, PRODUCER)).increment();
+    public void incrementSend(String boostrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, Boolean signatureEnabled, boolean encrypted) {
+        meterRegistry.counter(METRIC_NAME, getTags(boostrapServers, applicationName, topic, messageType, messageTypeVersion, signatureEnabled, encrypted, PRODUCER)).increment();
     }
 
     @Override
-    public void incrementConsume(String boostrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, boolean signed) {
-        meterRegistry.counter(METRIC_NAME, getTags(boostrapServers, applicationName, topic, messageType, messageTypeVersion, signed, CONSUMER)).increment();
+    public void incrementConsume(String boostrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, boolean signed, boolean encrypted) {
+        meterRegistry.counter(METRIC_NAME, getTags(boostrapServers, applicationName, topic, messageType, messageTypeVersion, signed, encrypted, CONSUMER)).increment();
     }
 
-    private Tags getTags(String bootstrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, Boolean signatureEnabled, String type) {
+    private Tags getTags(String bootstrapServers, String applicationName, String topic, String messageType, String messageTypeVersion, Boolean signatureEnabled, boolean encrypted, String type) {
         if (bootstrapServers == null) {
             bootstrapServers = NOT_AVAILABLE;
         }
@@ -44,6 +45,7 @@ public class KafkaMeterRegistryMetrics implements KafkaMessagingMetrics {
                 TAG_TOPIC, topic,
                 TAG_MESSAGE, messageType,
                 TAG_SIGNED, (signatureEnabled != null && signatureEnabled) ? "1" : "0",
+                TAG_ENCRYPTED, encrypted ? "1" : "0",
                 TAG_TYPE, type,
                 TAG_VERSION, messageTypeVersion
         );
