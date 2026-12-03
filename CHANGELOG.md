@@ -12,8 +12,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - update jeap-spring-boot-roles-anywhere-starter from 3.74.0 to 3.75.0
 
 ### Fixed
-- jeap-messaging-avro-maven-plugin: when deploying message type artifacts, also treat Nexus 3's "Repository does not
-  allow updating assets" as an already deployed artifact instead of failing the build
+- jeap-messaging-avro-maven-plugin: when deploying message type artifacts, treat Nexus rejecting the upload with a bare
+  "HTTP Status: 400" as an already deployed artifact instead of failing the build, so the remaining types still get
+  published
 
 ## [19.39.0] - 2026-12-02
 

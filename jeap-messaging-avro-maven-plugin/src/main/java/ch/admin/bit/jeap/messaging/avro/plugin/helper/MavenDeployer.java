@@ -106,8 +106,9 @@ public class MavenDeployer {
     static boolean isArtifactAlreadyDeployed(List<String> outputLines) {
         return outputLines.stream().anyMatch(line ->
                 line.contains("Return code is: 409") ||
-                        // Covers both "does not allow updating artifacts" and Nexus 3's "does not allow updating assets"
-                        line.contains("not allow updating") ||
+                        line.contains("Repository does not allow updating artifacts") ||
+                        // Nexus rejects a redeploy to a release repository with a bare 400, without a reason phrase
+                        (line.contains("Could not transfer artifact") && line.contains("HTTP Status: 400")) ||
                         line.contains("cannot be updated"));
     }
 

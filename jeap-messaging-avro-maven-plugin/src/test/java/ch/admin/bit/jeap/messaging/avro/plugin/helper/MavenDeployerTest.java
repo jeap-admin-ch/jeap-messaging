@@ -138,9 +138,18 @@ class MavenDeployerTest {
     }
 
     @Test
-    void isArtifactAlreadyDeployed_whenNexusDoesNotAllowUpdatingAssets_thenReturnsTrue() {
+    void isArtifactAlreadyDeployed_whenNexusRejectsRedeployWithHttp400_thenReturnsTrue() {
         assertTrue(MavenDeployer.isArtifactAlreadyDeployed(
-                List.of("status code: 400, reason phrase: Repository does not allow updating assets: releases (400)")));
+                List.of("[ERROR] Failed to execute goal org.apache.maven.plugins:maven-deploy-plugin:3.2.0:deploy " +
+                        "(after-publish-validation-deploy) on project delete-search-item-command: Failed to deploy artifacts: " +
+                        "Could not transfer artifact ch.admin.bit.jeap.messagetype.jeap:delete-search-item-command:pom:1.0.0 " +
+                        "from/to bit-maven-releases (https://repo.bit.admin.ch/repository/maven-releases/): HTTP Status: 400 -> [Help 1]")));
+    }
+
+    @Test
+    void isArtifactAlreadyDeployed_whenHttp400IsNotAboutTransferringAnArtifact_thenReturnsFalse() {
+        assertFalse(MavenDeployer.isArtifactAlreadyDeployed(
+                List.of("Could not resolve dependencies: HTTP Status: 400")));
     }
 
     @Test
