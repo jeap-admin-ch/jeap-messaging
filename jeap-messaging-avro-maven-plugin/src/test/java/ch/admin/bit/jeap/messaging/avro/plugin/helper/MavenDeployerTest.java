@@ -138,6 +138,12 @@ class MavenDeployerTest {
     }
 
     @Test
+    void isArtifactAlreadyDeployed_whenNexusDoesNotAllowUpdatingAssets_thenReturnsTrue() {
+        assertTrue(MavenDeployer.isArtifactAlreadyDeployed(
+                List.of("status code: 400, reason phrase: Repository does not allow updating assets: releases (400)")));
+    }
+
+    @Test
     void isArtifactAlreadyDeployed_whenOutputContainsCannotBeUpdated_thenReturnsTrue() {
         assertTrue(MavenDeployer.isArtifactAlreadyDeployed(
                 List.of("status code: 400, reason phrase: jme-foo-1.0.0.pom cannot be updated (400)")));
