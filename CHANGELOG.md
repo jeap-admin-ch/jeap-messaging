@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [19.43.1] - 2026-12-07
+
+### Fixed
+- jeap-messaging-avro-maven-plugin: when deploying message type artifacts, also treat Nexus rejecting the upload with a
+  bare "HTTP Status: 409" as an already deployed artifact instead of failing the build
+
 ## [19.43.0] - 2026-12-07
 
 ### Changed

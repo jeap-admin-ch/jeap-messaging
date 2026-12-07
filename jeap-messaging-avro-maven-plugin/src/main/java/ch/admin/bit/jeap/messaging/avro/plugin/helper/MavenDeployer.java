@@ -107,8 +107,10 @@ public class MavenDeployer {
         return outputLines.stream().anyMatch(line ->
                 line.contains("Return code is: 409") ||
                         line.contains("Repository does not allow updating artifacts") ||
-                        // Nexus rejects a redeploy to a release repository with a bare 400, without a reason phrase
-                        (line.contains("Could not transfer artifact") && line.contains("HTTP Status: 400")) ||
+                        // Nexus rejects a redeploy to a release repository with 400 or 409. Maven 3.10 only logs the status,
+                        // without the reason phrase
+                        (line.contains("Could not transfer artifact") &&
+                                (line.contains("HTTP Status: 400") || line.contains("HTTP Status: 409"))) ||
                         line.contains("cannot be updated"));
     }
 

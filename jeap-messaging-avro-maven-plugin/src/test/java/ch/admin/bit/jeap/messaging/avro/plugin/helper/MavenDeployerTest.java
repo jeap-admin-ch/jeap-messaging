@@ -153,6 +153,21 @@ class MavenDeployerTest {
     }
 
     @Test
+    void isArtifactAlreadyDeployed_whenNexusRejectsRedeployWithHttp409_thenReturnsTrue() {
+        assertTrue(MavenDeployer.isArtifactAlreadyDeployed(
+                List.of("[ERROR] Failed to execute goal org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy " +
+                        "(default-deploy) on project jme-foo-command: Failed to deploy artifacts: " +
+                        "Could not transfer artifact ch.admin.bit.jme.messagetype.jme:jme-foo-command:pom:1.0.0 " +
+                        "from/to bit-maven-releases (https://repo.bit.admin.ch/repository/maven-releases/): HTTP Status: 409 -> [Help 1]")));
+    }
+
+    @Test
+    void isArtifactAlreadyDeployed_whenHttp409IsNotAboutTransferringAnArtifact_thenReturnsFalse() {
+        assertFalse(MavenDeployer.isArtifactAlreadyDeployed(
+                List.of("Could not resolve dependencies: HTTP Status: 409")));
+    }
+
+    @Test
     void isArtifactAlreadyDeployed_whenOutputContainsCannotBeUpdated_thenReturnsTrue() {
         assertTrue(MavenDeployer.isArtifactAlreadyDeployed(
                 List.of("status code: 400, reason phrase: jme-foo-1.0.0.pom cannot be updated (400)")));
