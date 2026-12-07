@@ -10,6 +10,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Update parent from 13.2.0 to 13.3.0
+- update jeap-spring-boot-roles-anywhere-starter from 3.77.0 to 3.78.0
+- 
 
 ## [19.42.0] - 2026-12-05
 
