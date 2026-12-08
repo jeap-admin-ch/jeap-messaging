@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [19.45.0] - 2026-12-09
+
+### Changed
+- Message signing: the certificates of a subscriber certificate chain can now be configured in any order, the chain is
+  ordered by issuer/subject relationship before validation
+- Message signing: an entry of a subscriber certificate chain can contain several certificates, e.g. a PEM bundle of
+  the intermediate and the root certificate
+
 ## [19.44.0] - 2026-12-08
 
 ### Changed

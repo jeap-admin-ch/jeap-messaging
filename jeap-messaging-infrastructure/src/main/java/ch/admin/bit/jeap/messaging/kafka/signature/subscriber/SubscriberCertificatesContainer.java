@@ -108,8 +108,9 @@ public class SubscriberCertificatesContainer {
         for (Map.Entry<String, List<String>> certificateChainOfService : certificateChainsOfService.entrySet()) {
             String chainName = certificateChainOfService.getKey();
             log.debug("Adding certificate chain {} for service {}", chainName, serviceName);
+            // An entry can hold several certificates, e.g. a PEM bundle of the intermediate and the root certificate
             List<SignatureCertificate> convertedCertificateChain = certificateChainOfService.getValue().stream()
-                    .map(certificateString -> SignatureCertificate.fromBytes(certificateString.getBytes(StandardCharsets.UTF_8)))
+                    .flatMap(certificateString -> SignatureCertificate.allFromBytes(certificateString.getBytes(StandardCharsets.UTF_8)).stream())
                     .collect(Collectors.toList());
             CertificateChain certificateChain = new CertificateChain(chainName, convertedCertificateChain);
             realCertificateChainsOfService.add(certificateChain);
@@ -128,16 +129,21 @@ public class SubscriberCertificatesContainer {
         }
     }
 
-    @RequiredArgsConstructor
     @Getter
     private static class CertificateChain {
 
         private final String name;
-        private final List<SignatureCertificate> certificates; //  a list of the certificates, first certificate in the list must be the leaf, last the root
+        private final List<SignatureCertificate> certificates; //  the certificates of the chain in any order
+        private final SignatureCertificate leafCertificate; // determined once, the certificates do not change
         private boolean valid = false;
 
+        CertificateChain(String name, List<SignatureCertificate> certificates) {
+            this.name = name;
+            this.certificates = certificates;
+            this.leafCertificate = determineLeafCertificate(certificates);
+        }
+
         SignatureCertificateWithChainValidity getCertificateWithSerialNumber(byte[] certificateSerialNumber) {
-            SignatureCertificate leafCertificate = getLeafCertificate();
             if (Objects.deepEquals(leafCertificate.getSerialNumber(), certificateSerialNumber)) {
                 String commonName = CertificateHelper.getCommonName(leafCertificate.getSubjectDistinguishedName());
                 return new SignatureCertificateWithChainValidity(leafCertificate, commonName, valid);
@@ -145,8 +151,14 @@ public class SubscriberCertificatesContainer {
             return null;
         }
 
-        SignatureCertificate getLeafCertificate() {
-            return certificates.getFirst();
+        private static SignatureCertificate determineLeafCertificate(List<SignatureCertificate> certificates) {
+            try {
+                X509Certificate leaf = CertificateHelper.orderChain(certificates.stream().map(SignatureCertificate::certificate).toList()).getFirst();
+                return certificates.stream().filter(c -> c.certificate() == leaf).findFirst().orElseThrow();
+            } catch (java.security.cert.CertPathValidatorException e) {
+                // Not a valid chain, the chain is invalid anyway. Fall back to the first certificate
+                return certificates.getFirst();
+            }
         }
 
 

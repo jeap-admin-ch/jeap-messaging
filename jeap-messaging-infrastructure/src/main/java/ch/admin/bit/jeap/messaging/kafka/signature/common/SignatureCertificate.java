@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.List;
 
 @RequiredArgsConstructor
 public class SignatureCertificate {
@@ -47,7 +48,20 @@ public class SignatureCertificate {
     }
 
     public static SignatureCertificate fromBytes(byte[] certificateBytes) {
-        X509Certificate certificate = CertificateHelper.generateCertificate(certificateBytes);
+        return of(CertificateHelper.generateCertificate(certificateBytes));
+    }
+
+    /**
+     * All certificates of the given bytes, in the order they are given, e.g. a PEM bundle of an intermediate and a
+     * root certificate.
+     */
+    public static List<SignatureCertificate> allFromBytes(byte[] certificateBytes) {
+        return CertificateHelper.generateCertificates(certificateBytes).stream()
+                .map(SignatureCertificate::of)
+                .toList();
+    }
+
+    private static SignatureCertificate of(X509Certificate certificate) {
         return new SignatureCertificate(certificate, convertToLocalDate(certificate.getNotBefore()), convertToLocalDate(certificate.getNotAfter()));
     }
 

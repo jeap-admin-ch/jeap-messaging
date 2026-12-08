@@ -11,6 +11,7 @@ import java.io.ByteArrayInputStream;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.NoSuchAlgorithmException;
 import java.security.cert.*;
+import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
@@ -52,18 +53,42 @@ public class CertificateHelper {
     }
 
     /**
-     * @param certificates a list of the certificates, last certificate in the list must be the root
+     * Reads all certificates of the given bytes, e.g. a PEM bundle with several certificates.
+     *
+     * @throws CertificateException if the bytes cannot be parsed or contain no certificate
+     */
+    static List<X509Certificate> generateCertificates(byte[] certificateBytes) {
+        try {
+            List<X509Certificate> certificates = getCertificateFactory()
+                    .generateCertificates(new ByteArrayInputStream(certificateBytes)).stream()
+                    .map(X509Certificate.class::cast)
+                    .toList();
+            if (certificates.isEmpty()) {
+                throw CertificateException.creatingCertificateFailed(new java.security.cert.CertificateException("No certificate found"));
+            }
+            return certificates;
+        } catch (java.security.cert.CertificateException exception) {
+            throw CertificateException.creatingCertificateFailed(exception);
+        }
+    }
+
+    /**
+     * Validates the certificate chain. The certificates may be given in any order, the chain is ordered by
+     * following the issuer/subject relationships (leaf first, root last).
+     *
+     * @param certificates the certificates of the chain, including the (self-signed) root
      */
     public static void validateCertificateChain(List<X509Certificate> certificates) {
         try {
+            List<X509Certificate> ordered = orderChain(certificates);
             CertPathValidator validator = CertPathValidator.getInstance(CERT_PATH_VALIDATOR_ALGORITHM);
             CertificateFactory certFactory = getCertificateFactory();
 
             // Build CertPath (Certificate chain)
-            CertPath certPath = certFactory.generateCertPath(certificates);
+            CertPath certPath = certFactory.generateCertPath(ordered);
 
-            // Create Trust Anchor (Root CA) - last certificate in the list must be the root
-            TrustAnchor trustAnchor = new TrustAnchor(certificates.getLast(), null);
+            // Create Trust Anchor (Root CA) - last certificate of the ordered chain is the root
+            TrustAnchor trustAnchor = new TrustAnchor(ordered.getLast(), null);
             PKIXParameters params = new PKIXParameters(Set.of(trustAnchor));
 
             params.setRevocationEnabled(false); // Set to true if using a CRL or OCSP
@@ -72,6 +97,45 @@ public class CertificateHelper {
                  InvalidAlgorithmParameterException | CertPathValidatorException exception) {
             throw CertificateException.validatingCertificateChainFailed(exception);
         }
+    }
+
+    /**
+     * Orders the certificates of a chain independent of their input order: leaf first, root last.
+     *
+     * @throws CertPathValidatorException if the certificates do not form a single linear chain
+     */
+    public static List<X509Certificate> orderChain(List<X509Certificate> certificates) throws CertPathValidatorException {
+        if (certificates.isEmpty()) {
+            throw new CertPathValidatorException("Empty certificate chain");
+        }
+        // The leaf is the only certificate that did not issue another certificate of the chain
+        List<X509Certificate> leafs = certificates.stream()
+                .filter(candidate -> certificates.stream()
+                        .noneMatch(other -> other != candidate && !isSelfIssued(other) && other.getIssuerX500Principal().equals(candidate.getSubjectX500Principal())))
+                .toList();
+        if (leafs.size() != 1) {
+            throw new CertPathValidatorException("Certificates do not form a single chain, found " + leafs.size() + " leaf candidates");
+        }
+        List<X509Certificate> ordered = new ArrayList<>();
+        X509Certificate current = leafs.getFirst();
+        ordered.add(current);
+        while (!isSelfIssued(current)) {
+            X509Certificate child = current;
+            X509Certificate issuer = certificates.stream()
+                    .filter(c -> !ordered.contains(c) && c.getSubjectX500Principal().equals(child.getIssuerX500Principal()))
+                    .findFirst()
+                    .orElseThrow(() -> new CertPathValidatorException("Issuer of certificate " + child.getSubjectX500Principal() + " not found in chain"));
+            ordered.add(issuer);
+            current = issuer;
+        }
+        if (ordered.size() != certificates.size()) {
+            throw new CertPathValidatorException("Certificate chain contains certificates that are not part of the chain");
+        }
+        return ordered;
+    }
+
+    private static boolean isSelfIssued(X509Certificate certificate) {
+        return certificate.getSubjectX500Principal().equals(certificate.getIssuerX500Principal());
     }
 
     private static CertificateFactory getCertificateFactory() throws java.security.cert.CertificateException {
