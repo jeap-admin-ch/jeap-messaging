@@ -47,8 +47,11 @@ class CertificateHelperTest {
 
     @Test
     void generateCertificates_fail_whenNoCertificate() {
-        assertThrows(CertificateException.class, () -> CertificateHelper.generateCertificates("Some dummy text".getBytes()));
-        assertThrows(CertificateException.class, () -> CertificateHelper.generateCertificates(new byte[0]));
+        byte[] dummyText = "Some dummy text".getBytes();
+        byte[] empty = new byte[0];
+
+        assertThrows(CertificateException.class, () -> CertificateHelper.generateCertificates(dummyText));
+        assertThrows(CertificateException.class, () -> CertificateHelper.generateCertificates(empty));
     }
 
     @Test
