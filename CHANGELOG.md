@@ -8,8 +8,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [19.47.0] - 2026-12-10
 
 ### Changed
-
 - Update parent from 13.5.0 to 14.0.0
+- update jeap-spring-boot-roles-anywhere-starter from 3.80.0 to 3.81.0
 
 ## [19.46.2] - 2026-12-10
 ### Changed
