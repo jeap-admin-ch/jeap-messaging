@@ -104,6 +104,11 @@ public class SerdeUtils {
      * Encrypts a serialized message value and marks the record as encrypted with a header.
      */
     public static byte[] encryptValue(JeapKafkaAvroSerdeCryptoConfig cryptoConfig, KeyId keyId, Headers headers, byte[] payload) {
+        if (headers == null) {
+            // The encryption marker is a record header. A value must never be encrypted without it, because consumers only decrypt marked records.
+            throw new IllegalStateException("The value must be encrypted with key id '" + keyId.id() + "', but no record headers are available " +
+                                            "to mark the record as encrypted. Serialize the value with headers: serialize(topic, headers, record).");
+        }
         byte[] encryptedPayload = cryptoConfig.getKeyIdCryptoService(keyId).encrypt(payload, keyId);
         headers.add(
                 JeapKafkaAvroSerdeCryptoConfig.ENCRYPTED_VALUE_HEADER_NAME,

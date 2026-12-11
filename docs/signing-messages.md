@@ -75,6 +75,20 @@ Properties under `jeap.messaging.authentication.subscriber.`:
 In addition, `jeap_messaging_total` gained a `signed` (`0`/`1`) dimension. Its `encrypted` dimension is described
 in [Encrypting messages](encrypting-messages.md#check-that-messages-are-encrypted).
 
+## Rotating the publisher certificate
+
+Rotate the publisher certificate in this order: first add the new certificate chain to the subscribers, then switch
+the publisher to the new key and certificate, and remove the old chain from the subscribers last. Subscribers must
+keep the old chain for as long as a message signed with the old certificate can still be received. Do this
+before the old certificate expires, because a subscriber rejects a message if the certificate that signed it has
+expired at the time of reception. The steps are described in
+[Enabling message signing](how-tos/enable-message-signing.md).
+
+Publishers that store messages before they send them have to take the time a message can wait into account. The
+[transactional outbox](https://github.com/jeap-admin-ch/jeap-messaging-outbox) signs messages of encrypted message
+types when they are put into the outbox, and messages of all other types when they are sent. Keep the old chain
+on the subscribers at least as long as the outbox can hold on to a message (backlog, resend, retention of unsent messages).
+
 ## Failure cases
 
 | Case                                               | Consequence                                                          |

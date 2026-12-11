@@ -48,6 +48,16 @@ jeap:
       messageTypeEncryptionDisabled: true
 ```
 
+## Encryption requires record headers
+
+The value is encrypted by `serialize(topic, headers, record)` of the jEAP serializers. They sign the plain value,
+encrypt it and mark the record with the `jeap_encrypted_value` header. Without headers the record cannot be marked,
+so the AWS Glue serializer refuses to encrypt: calling `serialize(topic, record)` for a message type with an
+`encryptionKeyId` fails with an `IllegalStateException`. The Confluent serializer does not encrypt on the variant without
+headers and returns the value in plain text, so never use it for message types with an `encryptionKeyId`. Code that serializes messages itself, for example to
+store them before sending, must use the variant with headers and keep the headers with the message.
+The transactional outbox does this for encrypted message types.
+
 ## Check that messages are encrypted
 
 Every message whose value was encrypted carries the Kafka record header `jeap_encrypted_value` (value `0x01`).
