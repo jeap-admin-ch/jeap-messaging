@@ -18,13 +18,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.EmbeddedKafkaKraftBroker;
 
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SuppressWarnings("resource")
@@ -48,9 +46,9 @@ class SerializedMessageReceiverIntegrationTest {
         //Consume the message
         KafkaConsumer<String, PaymentWithMessage> nonEncryptedConsumer = new KafkaConsumer<>(getConsumerConfig());
         nonEncryptedConsumer.subscribe(Collections.singletonList(TOPIC));
-        ConsumerRecords<String, PaymentWithMessage> records = nonEncryptedConsumer.poll(Duration.of(3, ChronoUnit.SECONDS));
-        Iterator<ConsumerRecord<String, PaymentWithMessage>> iterator = records.iterator();
-        ConsumerRecord<String, PaymentWithMessage> first = iterator.next();
+        ConsumerRecords<String, PaymentWithMessage> records = KafkaTestPolling.pollUntilRecords(nonEncryptedConsumer);
+        assertFalse(records.isEmpty(), "No record received within the timeout");
+        ConsumerRecord<String, PaymentWithMessage> first = records.iterator().next();
 
         //Check that serialized message is there
         assertNotNull(first.value().getSerializedMessage());

@@ -9,7 +9,6 @@ import io.confluent.kafka.serializers.AbstractKafkaSchemaSerDeConfig;
 import io.confluent.kafka.serializers.KafkaAvroDeserializerConfig;
 import io.confluent.kafka.serializers.KafkaAvroSerializer;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.clients.producer.KafkaProducer;
@@ -25,14 +24,12 @@ import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.EmbeddedKafkaKraftBroker;
 
 import java.security.GeneralSecurityException;
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SuppressWarnings("resource")
@@ -64,20 +61,18 @@ class EncryptionIntegrationTest {
         producer.send(producerRecord);
         producer.flush();
 
-        // Read it without decryption, must not work
-        assertThrows(SerializationException.class, () -> {
-            KafkaConsumer<String, Payment> nonEncryptedPublisher = new KafkaConsumer<>(getConsumerConfig(false));
-            nonEncryptedPublisher.subscribe(Collections.singletonList(TOPIC));
-            nonEncryptedPublisher.poll(Duration.of(3, ChronoUnit.SECONDS));
-        });
+        // Read it without decryption, must not work: polling fails as soon as the record is fetched
+        KafkaConsumer<String, Payment> nonDecryptingConsumer = new KafkaConsumer<>(getConsumerConfig(false));
+        nonDecryptingConsumer.subscribe(Collections.singletonList(TOPIC));
+        assertThrows(SerializationException.class, () -> KafkaTestPolling.pollUntilRecords(nonDecryptingConsumer));
 
         // Read it with decryption active, should be able to deserialize the record
         KafkaConsumer<String, Payment> consumer = new KafkaConsumer<>(getConsumerConfig(true));
         consumer.subscribe(Collections.singletonList(TOPIC));
-        ConsumerRecords<String, Payment> records = consumer.poll(Duration.of(3, ChronoUnit.SECONDS));
+        ConsumerRecords<String, Payment> records = KafkaTestPolling.pollUntilRecords(consumer);
 
-        Iterator<ConsumerRecord<String, Payment>> iterator = records.iterator();
-        Payment first = iterator.next().value();
+        assertFalse(records.isEmpty(), "No record received within the timeout");
+        Payment first = records.iterator().next().value();
         assertEquals(100.00d, first.getValue(), 0.0);
         assertEquals("Ein", first.getVorname().toString());
         assertEquals("Anderer", first.getNachname().toString());
