@@ -10,6 +10,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 - Update parent from 15.1.1 to 15.2.0
 - update jeap-spring-boot-roles-anywhere-starter from 3.85.0 to 3.86.0
+- update jeap-crypto from 11.49.0 to 11.50.0
+- update jeap-spring-boot-vault-starter from 25.49.0 to 25.50.0
 
 ## [19.54.0] - 2026-12-17
 ### Changed
