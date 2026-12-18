@@ -27,13 +27,13 @@
 
     <artifactId>jeap-messaging</artifactId>
     <name>${project.groupId}:${project.artifactId}</name>
-    <version>19.54.0-SNAPSHOT</version>
+    <version>19.55.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <parent>
         <artifactId>jeap-internal-spring-boot-parent</artifactId>
         <groupId>ch.admin.bit.jeap</groupId>
-        <version>15.1.1</version>
+        <version>15.2.0</version>
     </parent>
 
     <modules>
