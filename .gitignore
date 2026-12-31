@@ -1,6 +1,5 @@
 HELP.md
 target/
-!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**
 !**/src/test/**
 *.versionsBackup
@@ -31,3 +30,7 @@ build/
 ### VS Code ###
 .vscode/
 /jeap-messaging-annotations-test/annotation.log
+
+# Maven wrapper: only-script, no jar, no mvnw.cmd
+.mvn/wrapper/maven-wrapper.jar
+mvnw.cmd
